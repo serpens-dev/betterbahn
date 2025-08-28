@@ -19,7 +19,7 @@ class Logger {
 	private level: LogLevel = LogLevel.INFO;
 
 	constructor() {
-		// setze log level basierend auf environment
+		// set log level based on environment
 		if (process.env.NODE_ENV === 'development') {
 			this.level = LogLevel.DEBUG;
 		} else if (process.env.LOG_LEVEL) {
@@ -66,7 +66,7 @@ class Logger {
 		}
 	}
 
-	// spezielle methoden für häufige use cases
+	// special methods for common use cases
 	apiCall(endpoint: string, method: string, duration?: number, context?: LogContext): void {
 		this.info(`API call completed`, {
 			...context,
@@ -114,7 +114,7 @@ class Logger {
 // singleton instance
 export const logger = new Logger();
 
-// convenience exports für häufige patterns
+// convenience exports for common patterns
 export const logApiCall = logger.apiCall.bind(logger);
 export const logApiError = logger.apiError.bind(logger);
 export const logUserAction = logger.userAction.bind(logger);

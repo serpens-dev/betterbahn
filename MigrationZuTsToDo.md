@@ -1,105 +1,105 @@
-# migration checklist typescript stuff config bla bla glaub sowieso nur intern oder sollte ich das mitcommiten? ja doch damit mans nachvollziehen kann nvm
+# Migration Checklist TypeScript Stuff Config etc.
 
-wichtig wär andere branch zu nutzen einfach einen typescript branch damit die js kranken weiterhin in js arbeiten können (Lukas wieso hast du im großen 25 zu js gegriffen 💔)
+Important to use a different branch, just create a typescript branch so the JS people can continue working in JS (Lukas why did you go with JS in the big 25 💔)
 
-- [x] `tsconfig.json` anlegen und konfigurieren
-- [x] typescript-abhängigkeiten installieren (`typescript`, `@types/react`, `@types/node`)
-- [x] alle `.js`-dateien in `.ts` umbenennen
-- [x] alle react-komponenten von `.js` in `.tsx` umbenennen
-- [x] `noImplicitAny` in `tsconfig` aktivieren und erste fehler beheben
-- [ ] eslint für typescript einrichten (`@typescript-eslint/parser`)
-- [ ] prettier-konfiguration für typescript anpassen
-- [x] zentrale `types.ts` datei anlegen
-- [x] `journey`-typ definieren (basierend auf der db-api oder so)
-- [x] `leg`-typ definieren
-- [x] `price`-typ definieren
-- [x] `station`-typ definieren
-- [x] `stopover`-typ definieren
-- [x] `journeys/route`: request-parameter (`searchParams`) typsieren
-- [x] `journeys/route`: `client.journeys`-antwort mit `journey[]` typsieren
-- [x] `parse-url/route`: request-body (`url`) typsieren
-- [x] `parse-url/route`: `journeyDetails`-objekt als typ definieren
-- [x] `split-journey/route`: request-body typsieren (`originalJourney` etc.)
-- [x] `split-journey/route`: `splitPoints`-array typsieren
-- [x] `split-journey/route`: `queryOptions`-objekt typsieren
-- [x] `split-journey/route`: `splitOptions`-antwort-array als typ definieren
-- [x] streaming-events (`progress`, `complete`, `error`) als typen definieren
-- [x] `utils/apiCounter`: alle funktionssignaturen typsieren
-- [x] `utils/createUrl`: parameter für `createDBSearchUrl` etc. typsieren
-- [x] `utils/journeyUtils`: `formatTime`, `formatDuration` etc. mit `journey`-typen versehen
-- [x] `utils/pricingUtils`: `isRegionalTrain` etc. mit `leg`-typ versehen
-- [x] `utils/journeyPricingUtils`: `calculateJourneyPricing` typsieren
-- [x] `utils/deutschlandTicketUtils`: alle funktionen konsequent typsieren
-- [x] alle `useState`-hooks typsieren (z.b. `useState<journey[] | null>`)
-- [x] `searchForm`: `formData` state typsieren
-- [x] `journeyResults`: props typsieren (`journeys`, `onJourneySelect`)
-- [x] `journeyCard`: props typsieren (`journey`, `isSelected`)
-- [x] `splitOptions`: props typsieren (besonders das komplexe `splitOptions`-array)
-- [x] `originalJourneyCard`: props (`extractedData`, `selectedJourney`) typsieren
-- [x] `discount/page`: alle states und handler typsieren
-- [x] alle event-handler korrekt typsieren (`react.formEvent`, `react.mouseEvent`)
-- [x] kleinere komponenten (`hero`, `footer`, `navbar`) mit `react.fc` typsieren
+- [x] Create and configure `tsconfig.json`
+- [x] Install TypeScript dependencies (`typescript`, `@types/react`, `@types/node`)
+- [x] Rename all `.js` files to `.ts`
+- [x] Rename all React components from `.js` to `.tsx`
+- [x] Enable `noImplicitAny` in `tsconfig` and fix first errors
+- [ ] Set up ESLint for TypeScript (`@typescript-eslint/parser`)
+- [ ] Adapt Prettier configuration for TypeScript
+- [x] Create central `types.ts` file
+- [x] Define `journey` type (based on db-api or so)
+- [x] Define `leg` type
+- [x] Define `price` type
+- [x] Define `station` type
+- [x] Define `stopover` type
+- [x] `journeys/route`: Type request parameters (`searchParams`)
+- [x] `journeys/route`: Type `client.journeys` response with `journey[]`
+- [x] `parse-url/route`: Type request body (`url`)
+- [x] `parse-url/route`: Define `journeyDetails` object as type
+- [x] `split-journey/route`: Type request body (`originalJourney` etc.)
+- [x] `split-journey/route`: Type `splitPoints` array
+- [x] `split-journey/route`: Type `queryOptions` object
+- [x] `split-journey/route`: Define `splitOptions` response array as type
+- [x] Define streaming events (`progress`, `complete`, `error`) as types
+- [x] `utils/apiCounter`: Type all function signatures
+- [x] `utils/createUrl`: Type parameters for `createDBSearchUrl` etc.
+- [x] `utils/journeyUtils`: Add `journey` types to `formatTime`, `formatDuration` etc.
+- [x] `utils/pricingUtils`: Add `leg` type to `isRegionalTrain` etc.
+- [x] `utils/journeyPricingUtils`: Type `calculateJourneyPricing`
+- [x] `utils/deutschlandTicketUtils`: Consistently type all functions
+- [x] Type all `useState` hooks (e.g. `useState<journey[] | null>`)
+- [x] `searchForm`: Type `formData` state
+- [x] `journeyResults`: Type props (`journeys`, `onJourneySelect`)
+- [x] `journeyCard`: Type props (`journey`, `isSelected`)
+- [x] `splitOptions`: Type props (especially the complex `splitOptions` array)
+- [x] `originalJourneyCard`: Type props (`extractedData`, `selectedJourney`)
+- [x] `discount/page`: Type all states and handlers
+- [x] Correctly type all event handlers (`React.FormEvent`, `React.MouseEvent`)
+- [x] Type smaller components (`hero`, `footer`, `navbar`) with `React.FC`
 
-## nevermind das kam auch noch zusätzlich hinzu
-- [x] vitest testing framework setup mit `vitest.config.ts` und `test-setup.ts`
-- [x] @testing-library dependencies installiert für component testing
-- [x] @vitest/ui installiert für schöne test ui
-- [x] jsdom environment für dom testing konfiguriert
-- [x] typescript-eslint dependencies installiert (parser + eslint-plugin)
-- [x] alle .getTime() fixes für date arithmetic (typescript strict mode)
-- [x] comprehensive error handling mit proper typing
-- [x] react import fixes für alle components (tsx modules)
-- [x] array typing fixes (never[] -> proper types)
-- [x] null safety improvements mit optional chaining und null checks
-- [x] component prop interfaces definiert (JourneyCardProps, etc.)
-- [x] form data interface für searchform typing
-- [x] progress info typing für streaming responses
-- [x] status enums und constants properly typed
-- [x] debugging improvements in parse-url route für vbid urls(wie auch immer das aufgetaucht ist)
+## Nevermind, this also came up "additionally"
+- [x] Vitest testing framework setup with `vitest.config.ts` and `test-setup.ts`
+- [x] Install @testing-library deps for component testing
+- [ ] Install @vitest/ui for nice test UI
+- [x] Configure jsdom env for DOM testing
+- [x] Install TS ESLint deps
+- [x] All .getTime() fixes for date arithmetic (TS strict mode)
+- [x] Comprehensive error handling with proper typing
+- [x] React import fixes for all components
+- [x] Array typing fixes (never[] -> proper types)
+- [x] Null safety improvements with optional chaining and null checks
+- [x] Define component prop interfaces
+- [x] Form data interface for searchform typing
+- [x] Progress info typing for streaming responses
+- [x] Status enums and constants properly typed
+- [x] Debugging improvements in parse-url route for vbid urls (however that came up)
 
-## uhh, jetzt kommt der spaßige teil, refactoring und so(wenn ich nicht fertig bin BITTE übernimmt das wer anders)
+## Uhh, now comes the fun part, refactoring and stuff (if I'm not done PLEASE someone else take over)
 
-- [x] `puppeteer`-logik in `parse-url` als "letzte rettung" umbauen, nach regex-versuch (wieder zurückgebaut wegen Problemen)
-- [x] api-endpunkte: fehlerbehandlung mit `promise.allSettled` robuster machen
-- [x] einheitliches fehlerformat für alle api-routen definieren
-- [ ] frontend-state-management überdenken (context api oder zustand/jotai statt vieler `useState`)
-- [x] magische strings (z.b. `"loading"`, `"done"`) in enums oder konstanten-objekte auslagern
-- [x] komplexe logik in api-routen in kleinere helper-funktionen aufteilen
-- [x] duplizierten code in `journeys/route` (filterung) in eine funktion packen
-- [x] `apiCounter` robuster machen (gegen race conditions)
-- [x] alle `console.log` durch ein strukturiertes logging-system ersetzen (pino, winston)
-- [x] abhängigkeit von `child_process` entfernen, falls möglich
+- [x] Rebuild `puppeteer` logic in `parse-url` as "last resort" after regex attempt (reverted due to issues)
+- [x] API endpoints: Make error handling more robust with `Promise.allSettled`
+- [x] Define unified error format for all API routes
+- [ ] Rethink frontend state management (context API or zustand/jotai instead of many `useState`)
+- [x] Extract magic strings (e.g. `"loading"`, `"done"`) into enums or constants objects
+- [x] Split complex logic in API routes into smaller helper functions
+- [x] Pack duplicated code in `journeys/route` (filtering) into a function
+- [x] Make `apiCounter` more robust (against race conditions)
+- [x] Replace all `console.log` with a structured logging system
+- [x] Remove dependency on `child_process` if possible
 
-## testing zeug ka ob das wirklich nötig ist aber eigentlich schon dann müsst man nur npm test ausführen und nicht paranoid sein idk
+## Testing stuff, not sure if really necessary but actually yes, then you just need to run npm test and not be paranoid idk
 
-- [x] testing-framework einrichten (vitest oder jest + react testing library) aber besser finde ich vitest tbh ka vllt weil ich wenig mit jest gearbeitet habe
-- [x] unit-test für `formatPrice` schreiben (formatTime und formatDuration gemacht)
-- [x] unit-test für `formatDuration` schreiben
-- [x] unit-test für `calculateJourneyPricing` schreiben
-- [x] unit-test für `isLegCoveredByDeutschlandTicket` schreiben
-- [ ] api-routen mit mocking testen (`/api/journeys`) (bewusst ausgelassen, ich traue mich NICHT dafür testing zu schreiben hab dafür keinen nerv gerade. TODO: muss noch gemacht werden)
-- [x] komponenten-test für `searchForm` (eingabe und submit)
-- [x] komponenten-test für `journeyResults` (darstellung der ergebnisse)
-- [x] tests für weitere sachen: logger, pricingUtils, deutschlandTicketUtils tests erstellt
+- [x] Set up testing framework (vitest or jest + react testing library) but I think vitest is better tbh, maybe because I haven't worked much with jest
+- [x] Write unit test for `formatPrice` (formatTime and formatDuration done)
+- [x] Write unit test for `formatDuration`
+- [x] Write unit test for `calculateJourneyPricing`
+- [x] Write unit test for `isLegCoveredByDeutschlandTicket`
+- [ ] Test API routes with mocking (`/api/journeys`) (consciously skipped, I don't dare write testing for this, no nerves for it right now. TODO: still needs to be done)
+- [x] Component test for `searchForm` (input and submit)
+- [x] Component test for `journeyResults` (display of results)
+- [x] Tests for other things: logger, pricingUtils, deutschlandTicketUtils tests created
 
-## features die man so hinzufügen könnte nice to have(ich werd das NICHT in 2 tagen hinkriegen 🥀)
+## Features that could be added, nice to have (I won't get this done in 2 days 🥀)
 
-- [ ] lade-indikator für url-parsing im frontend hinzufügen
-- [ ] unterstützung für hin- und rückfahrt implementieren
-- [ ] unterstützung für mehrere reisende (erwachsene, kinder) hinzufügen
-- [ ] ergebnisse clientseitig cachen (swr oder react query)
-- [ ] historie der letzten suchen im `localStorage` speichern
-- [ ] dark mode für die ui implementieren
-- [ ] responsiveness der ergebnis-ansicht auf mobilgeräten verbessern
-- [ ] möglichkeit, eine verbindung als favorit zu speichern
-- [ ] direkte suche nach bahnhöfen (ohne url-parsing) als alternative anbieten
-- [ ] visuelle darstellung der split-strecke auf einer karte (z.b. mit leaflet)
+- [ ] Add loading indicator for URL parsing in frontend
+- [ ] Implement support for round trips
+- [ ] Add support for multiple travelers (adults, children)
+- [ ] Cache results client-side (SWR or React Query)
+- [ ] Store history of recent searches in `localStorage`
+- [ ] Implement dark mode for the UI
+- [ ] Improve responsiveness of result view on mobile devices
+- [ ] Option to save a connection as favorite
+- [ ] Offer direct search for stations (without URL parsing) as alternative
+- [ ] Visual representation of split route on a map (e.g. with Leaflet)
 
-## deployment und so
+## Deployment and stuff
 
-- [ ] `dockerfile` optimieren (caching von `node_modules` verbessern)(wofür gibts eigentlich ein dockerfile? wir nutzen doch keine container das läuft doch sowieso nur lokal eigentlich)
-- [ ] alle konfigurationswerte (z.b. timeouts, batch-sizes) in environment-variablen auslagern(eigentlich nicht wirklich wichtig vllt wenn man das auf nem server setzen will)
-- [ ] ci/cd-pipeline (github actions) für linter und tests einrichten(tests eingerichtet aber keine richtige ci/cd pipeline)
-- [ ] automatisierten build und deployment bei push auf `main` einrichten(keine ahnung wofür tbh)
-- [ ] `contribute.md` um infos zu typen und code-stil erweitern
-- [ ] jsdoc-kommentare für alle öffentlichen funktionen und typ-definitionen hinzufügen(teilweise paar schon drin, wird aber erledigt)
+- [ ] Optimize `Dockerfile` (improve caching of `node_modules`) 
+- [ ] Extract all configuration values (e.g. timeouts, batch-sizes) into environment variables (not really important, maybe if you want to set this up on a server)
+- [ ] Set up CI/CD pipeline (GitHub Actions) for linter and tests (tests set up but no real CI/CD pipeline)
+- [ ] Set up automated build and deployment on push to `main` (no idea what for tbh)
+- [ ] Extend `CONTRIBUTE.md` with info about types and code style
+- [ ] Add JSDoc comments for all public functions and type definitions (partially already in, but will be completed)

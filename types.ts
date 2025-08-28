@@ -1,5 +1,5 @@
-// zentrale type definitions für betterbahn
-// endlich mal ordentliche typen statt any gott ich hasse any so sehr(spoiler es taucht gleich unten auf weil mein fauler arsch nicht dazu in der lage war das zu übernehmen wir haben 3 uhr nachts niemand kann mich blamen)
+//central type definitions for betterbahn
+// finally proper types instead of any god i hate any so much(spoiler it appears below because my lazy ass couldn't take it and we had 3 hours at night no one can blame me)
 
 // ==================== BASIC TYPES ====================
 
@@ -57,7 +57,7 @@ export interface Leg {
   cancelled?: boolean;
   stopovers?: Stopover[];
   price?: Price;
-  // für transfer calculation
+  // for transfer calculation
   transferTimeAfter?: number;
 }
 
@@ -264,12 +264,12 @@ export interface JourneyPricingResult {
   finalPrice: number;
   isFullyCovered: boolean;
   hasPartialCoverage: boolean;
-  coveredLegs: any[]; // TODO: das hier später richtig typen
-  uncoveredLegs: any[]; // TODO: das hier später richtig typen
+  coveredLegs: any[]; // TODO: type this later
+  uncoveredLegs: any[]; // TODO: type this later
   cannotShowPrice: boolean;
   hasRegionalTrains: boolean;
   isOnlyRegionalTrains: boolean;
-  legAnalysis?: any[]; // TODO: das hier später richtig typen was ein heuchler sagt er hasst any aber nutzt es dann wehe jemand spricht das hier an
+  legAnalysis?: any[]; // TODO: type this later
 }
 
 // ==================== STATUS ENUMS ====================
@@ -357,7 +357,7 @@ export interface StandardApiResponse<T = any> {
 	timestamp?: string;
 }
 
-// helper function für einheitliche fehlerformatierung
+// helper function for uniform error formatting
 export function createApiError(
 	error: string,
 	details?: string,

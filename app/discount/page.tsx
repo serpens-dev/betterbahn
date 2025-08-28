@@ -1,5 +1,4 @@
 "use client";
-// Importiere notwendige React-Hooks und Komponenten
 import React, { useState, useEffect, useCallback, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import JourneyResults from "../../components/JourneyResults";
@@ -8,7 +7,7 @@ import { searchForJourneys, validateJourneyData } from "../../utils/journeyUtils
 import { isLegCoveredByDeutschlandTicket } from "../../utils/deutschlandTicketUtils";
 import type { Journey, ProgressInfo } from "../../types";
 	
-// Konstanten für Lademeldungen
+// Constants for loading messages
 const LOADING_MESSAGES = {
 	parsing: "Wir analysieren die URL...",
 	searching: "Wir suchen nach deiner Verbindung...",
@@ -18,7 +17,7 @@ const LOADING_MESSAGES = {
 	initial: "Wir extrahieren deine Reisedaten...",
 };
 
-// Status-Konstanten für den App-Zustand
+// Status constants for the app state
 const STATUS = {
 	LOADING: "loading",
 	SELECTING: "selecting",
@@ -27,9 +26,9 @@ const STATUS = {
 	ERROR: "error",
 };
 
-// Hilfsfunktionen für Formatierung
+// Helper functions for formatting
 
-// Formatiere Zeit für deutsche Anzeige
+// Format time for german display
 const formatTime = (dateTime: any): string => {
 	if (!dateTime) return "";
 	return new Date(dateTime).toLocaleTimeString("de-DE", {
@@ -38,7 +37,7 @@ const formatTime = (dateTime: any): string => {
 	});
 };
 
-// Formatiere Reisedauer
+// Format duration
 const formatDuration = (journey: any): string => {
 	if (!journey?.legs || journey.legs.length === 0) return "";
 	const departure = new Date(journey.legs[0].departure);
@@ -49,13 +48,13 @@ const formatDuration = (journey: any): string => {
 	return `${hours}h ${minutes}m`;
 };
 
-// Zähle Anzahl der Umstiege
+// Count the number of changes
 const getChangesCount = (journey: any): number => {
 	if (!journey?.legs) return 0;
 	return Math.max(0, journey.legs.length - 1);
 };
 
-// Formatiere Preis für Anzeige
+// Format price for display
 const formatPrice = (price: any): string => {
 	if (typeof price === "object") {
 		return `${price.amount} ${price.currency || "€"}`;

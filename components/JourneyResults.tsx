@@ -1,11 +1,10 @@
 "use client";
 
-// Importiere JourneyCard-Komponente
 import React from "react";
 import JourneyCard from "./JourneyCard";
 import type { JourneyResultsProps } from "../types";
 
-// Komponente zur Anzeige aller gefundenen Verbindungen
+// Component to display all found journeys
 const JourneyResults: React.FC<JourneyResultsProps> = ({
 	journeys,
 	bahnCard,
@@ -15,19 +14,19 @@ const JourneyResults: React.FC<JourneyResultsProps> = ({
 	onJourneySelect,
 	selectedJourney,
 }) => {
-	// Zeige nichts an, falls keine Verbindungen vorhanden
+	// Show nothing if no journeys are available
 	if (!journeys || journeys.length === 0) {
 		return null;
 	}
 
 	return (
 		<div className="bg-white rounded-lg shadow-md p-6">
-			{/* Überschrift für verfügbare Verbindungen */}
+			{/* Heading for available journeys */}
 			<h2 className="text-xl font-bold mb-4 text-gray-800">
 				Available Journeys
 			</h2>
 			<div className="space-y-4">
-				{/* Iteriere über alle Verbindungen und zeige sie an */}
+				{/* Iterate over all journeys and show them */}
 				{journeys.map((journey, index) => {
 					const isSelected = selectedJourney === journey;
 					return (
@@ -40,7 +39,7 @@ const JourneyResults: React.FC<JourneyResultsProps> = ({
 							}`}
 							onClick={() => onJourneySelect && onJourneySelect(journey, index)}
 						>
-							{/* Zeige einzelne Verbindungskarte an */}
+							{/* Show individual journey card */}
 							<JourneyCard
 								journey={journey}
 								index={index}
@@ -50,7 +49,7 @@ const JourneyResults: React.FC<JourneyResultsProps> = ({
 								isSelected={isSelected}
 							/>
 
-							{/* Zeige Auswahl-Bestätigung für ausgewählte Verbindung */}
+							{/* Show selection confirmation for selected journey */}
 							{isSelected && (
 								<div className="mt-3 p-3 bg-blue-100 rounded-lg border-l-4 border-blue-500">
 									<p className="text-blue-800 text-sm font-medium">

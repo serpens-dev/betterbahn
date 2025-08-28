@@ -1,6 +1,6 @@
 import React from "react";
 
-// footer-komponente für die fußzeile der seite
+// footer component for the footer of the page
 export const Footer: React.FC = () => {
 	return (
 		<section className="py-20 flex flex-col items-center">

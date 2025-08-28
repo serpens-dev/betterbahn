@@ -1,5 +1,5 @@
-// zentrale type definitions für betterbahn
-// endlich mal ordentliche typen statt any gott ich hasse any so sehr
+// central type definitions for betterbahn
+// finally proper types instead of any god i hate any so much(spoiler it appears below because my lazy ass couldn't take it and we had 3 hours at night no one can blame me)
 
 // ==================== BASIC TYPES ====================
 

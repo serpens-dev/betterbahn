@@ -1,8 +1,7 @@
-// hilfsfunktionen für reiseberechnungen und formatierung
 import type { Journey, Leg, JourneyFilterOptions, QueryOptions } from "../types";
 import { logger } from "./logger";
 
-// formatiere zeit von iso-string zu hh:mm
+// format time from iso-string to hh:mm
 export const formatTime = (dateString: string | null | undefined): string => {
 	if (!dateString) return "unknown";
 	const date = new Date(dateString);
@@ -19,11 +18,11 @@ export const formatTime = (dateString: string | null | undefined): string => {
 			minute: "2-digit",
 		});
 	} catch (e) {
-		return "invalid time"; // fallback bei unwahrscheinlichem locale-fehler
+		return "invalid time"; // fallback for unlikely locale error
 	}
 };
 
-// berechne und formatiere reisedauer
+// calculate and format journey duration
 export const formatDuration = (journey: Journey | { legs: Leg[] }): string => {
 	const legs = journey?.legs;
 	if (!legs?.length) return "unknown duration";
@@ -43,17 +42,17 @@ export const formatDuration = (journey: Journey | { legs: Leg[] }): string => {
 	return `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
 };
 
-// hole zuglinie-informationen aus einem leg
+// get line information from a leg
 export const getLineInfo = (leg: Leg): string | null => {
 	if (leg.walking) return null;
 	return leg.line?.name || leg.line?.product || "unknown";
 };
 
-// hole stationsnamen aus stop-objekt
+// get station names from stop object
 export const getStationName = (stop: any): string =>
 	stop?.station?.name || stop?.name || "unknown";
 
-// calculate transfer time in minutes
+// calculate transfer time in minutes (only for non-walking legs)
 export const calculateTransferTime = (leg: Leg): number => {
 	if (!leg.walking || !leg.departure || !leg.arrival) return 0;
 	return Math.round((new Date(leg.arrival).getTime() - new Date(leg.departure).getTime()) / 60000);
@@ -299,45 +298,45 @@ export const buildJourneyQueryOptions = (options: JourneySearchOptions): QueryOp
 
 	// base query options
 	const queryOptions: QueryOptions = {
-		results: departure ? 5 : results, // weniger ergebnisse bei genauer zeit um rauschen zu reduzieren
+		results: departure ? 5 : results, // fewer results for exact time to reduce noise
 		stopovers: true,
-		// bei genauer abfahrtszeit wollen wir exakte treffer und nicht verschiedene alternativen
-		notOnlyFastRoutes: departure ? false : true, // nur schnelle routen bei genauer zeit
-		remarks: true, // verbindungshinweise einschließen
-		transfers: -1, // clanker system entscheidet über optimale anzahl umstiege
-		// reiseklasse-präferenz setzen verwende einfach den firstClass boolean parameter
-		firstClass: parseInt(travelClass) === 1, // true für erste klasse false für zweite klasse
+		// for exact departure time we want exact matches and not different alternatives
+		notOnlyFastRoutes: departure ? false : true, // only fast routes for exact time
+		remarks: true, // include connection remarks
+		transfers: -1, // clanker system decides optimal number of transfers
+		// set travel class preference use the firstClass boolean parameter
+		firstClass: parseInt(travelClass) === 1, // true for first class false for second class
 	};
 
-	// abfahrtszeit hinzufügen falls angegeben
+	// add departure time if specified
 	if (departure) {
 		queryOptions.departure = new Date(departure);
 	}
 
-	// bahncard rabattkarte hinzufügen für die ganz reichen die das haben falls angegeben
+	// add bahncard discount card for the rich people who have it if specified
 	if (bahnCard && bahnCard !== "none") {
 		const discount: number = parseInt(bahnCard);
 		if ([25, 50, 100].includes(discount)) {
-			// dynamischer import für loyaltyCards - wir können das hier nicht importieren da es zirkulär wäre
-			// die aufrufende funktion muss loyaltyCards.BAHNCARD übergeben
+			// dynamic import for loyaltyCards - we can't import it here because it would be circular
+			// the calling function must pass loyaltyCards.BAHNCARD
 			queryOptions.loyaltyCard = {
-				type: "loyalty-card", // placeholder - wird von aufrufender funktion ersetzt
+				type: "loyalty-card", // placeholder - will be replaced by calling function
 				discount: discount,
-				class: parseInt(travelClass), // 1 für erste klasse 2 für zweite klasse
+				class: parseInt(travelClass), // 1 for first class 2 for second class
 			};
 		}
 	}
 
-	// passagieralter für angemessene preisgestaltung hinzufügen
+	// add passenger age for appropriate pricing
 	if (passengerAge && !isNaN(parseInt(passengerAge))) {
 		queryOptions.age = parseInt(passengerAge);
 	}
 
-	// deutschland ticket optionen für genauere preisgestaltung(merz bitte mach wieder 9€)
+	// deutschland ticket options for more accurate pricing(merz please make it 9€ again)
 	if (hasDeutschlandTicket) {
 		queryOptions.deutschlandTicketDiscount = true;
-		// das kann helfen genauere preise zurückzugeben wenn deutschland ticket verfügbar ist(bitte merz ich bin unermesslich)
-		queryOptions.deutschlandTicketConnectionsOnly = false; // wir wollen alle verbindungen aber mit genauen preisen
+		// this can help return more accurate prices when deutschland ticket is available(please merz i'm broke asf)
+		queryOptions.deutschlandTicketConnectionsOnly = false; // we want all connections but with exact prices
 	}
 
 	return queryOptions;
@@ -355,7 +354,7 @@ export const validateJourneySearchParams = (
 	to: string | null,
 	departure?: string | null
 ): { valid: boolean; error?: string } => {
-	// überprüfe ob start- und zielstation angegeben sind
+	// check if start and destination station are specified
 	if (!from || !to) {
 		return {
 			valid: false,
@@ -363,7 +362,7 @@ export const validateJourneySearchParams = (
 		};
 	}
 
-	// validiere dass abfahrtszeit nicht in der vergangenheit liegt
+	// validate that departure time is not in the past
 	if (departure) {
 		const departureDate = new Date(departure);
 		const now = new Date();
@@ -384,9 +383,9 @@ export const validateJourneySearchParams = (
 // =================
 
 /**
- * extrahiert station id aus db url parameter
- * @param paramValue - url parameter wert
- * @returns station id oder null
+ * extract station id from db url parameter
+ * @param paramValue - url parameter value
+ * @returns station id or null
  */
 export const extractStationId = (paramValue: string | null): string | null => {
 	if (!paramValue) return null;
@@ -395,9 +394,9 @@ export const extractStationId = (paramValue: string | null): string | null => {
 };
 
 /**
- * extrahiert station name aus db url parameter
- * @param paramValue - url parameter wert
- * @returns station name oder null
+ * extract station name from db url parameter
+ * @param paramValue - url parameter value
+ * @returns station name or null
  */
 export const extractStationName = (paramValue: string | null): string | null => {
 	if (!paramValue) return null;
@@ -413,9 +412,9 @@ export const extractStationName = (paramValue: string | null): string | null => 
 };
 
 /**
- * extrahiert reisedetails aus hash-parametern
+ * extract journey details from hash parameters
  * @param hash - url hash string
- * @returns partial journey details aus hash
+ * @returns partial journey details from hash
  */
 export const extractDetailsFromHash = (hash: string): Partial<import("../types").JourneyDetails> => {
 	const details: Partial<import("../types").JourneyDetails> = {};
@@ -473,9 +472,9 @@ export const extractDetailsFromHash = (hash: string): Partial<import("../types")
 };
 
 /**
- * extrahiert reisedetails aus search parameters
- * @param searchParams - URLSearchParams objekt
- * @returns partial journey details aus search params
+ * extract journey details from search parameters
+ * @param searchParams - URLSearchParams object
+ * @returns partial journey details from search params
  */
 export const extractDetailsFromSearchParams = (searchParams: URLSearchParams): Partial<import("../types").JourneyDetails> => {
 	const details: Partial<import("../types").JourneyDetails> = {};
@@ -505,9 +504,9 @@ export const extractDetailsFromSearchParams = (searchParams: URLSearchParams): P
 };
 
 /**
- * normalisiert travel class zu 1 oder 2
- * @param travelClass - travel class aus url
- * @returns normalisierte travel class
+ * normalize travel class to 1 or 2
+ * @param travelClass - travel class from url
+ * @returns normalized travel class
  */
 export const normalizeTravelClass = (travelClass: number | null): number => {
 	if (travelClass && (travelClass === 1 || travelClass === 2)) {
@@ -517,9 +516,9 @@ export const normalizeTravelClass = (travelClass: number | null): number => {
 };
 
 /**
- * extrahiert complete journey details aus einer db url
+ * extract complete journey details from a db url
  * @param url - db website url
- * @returns journey details objekt
+ * @returns journey details object
  */
 export const extractJourneyDetailsFromUrl = (url: string): import("../types").JourneyDetails => {
 	try {
@@ -527,7 +526,7 @@ export const extractJourneyDetailsFromUrl = (url: string): import("../types").Jo
 		const hash: string = urlObj.hash;
 		const searchParams: URLSearchParams = urlObj.searchParams;
 
-		// initialisiere mit defaults
+		// initialize with defaults
 		let details: import("../types").JourneyDetails = {
 			fromStation: null,
 			fromStationId: null,
@@ -538,22 +537,22 @@ export const extractJourneyDetailsFromUrl = (url: string): import("../types").Jo
 			class: null,
 		};
 
-		// extrahiere aus hash (priorität)
+		// extract from hash (priority)
 		if (hash) {
 			const hashDetails = extractDetailsFromHash(hash);
 			details = { ...details, ...hashDetails };
 		}
 
-		// extrahiere aus search params als fallback
+		// extract from search params as fallback
 		const searchDetails = extractDetailsFromSearchParams(searchParams);
-		// nur fehlende werte überschreiben
+		// only missing values overwrite
 		Object.keys(searchDetails).forEach(key => {
 			if (details[key as keyof typeof details] === null) {
 				details[key as keyof typeof details] = searchDetails[key as keyof typeof searchDetails] as any;
 			}
 		});
 
-		// normalisiere travel class
+		// normalize travel class
 		details.class = normalizeTravelClass(details.class);
 
 		return details;

@@ -1,15 +1,14 @@
 "use client";
-// Importiere Next.js Link-Komponente und React-Hooks
 import Link from "next/link";
 import { useState } from "react";
 import React from "react";
 
-// Navigationsleiste-Komponente
+// Navigation bar component
 export const Navbar: React.FC = () => {
-	// State für mobiles Menü (geöffnet/geschlossen)
+	// State for mobile menu (open/closed)
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
 
-	// Funktion zum Umschalten des mobilen Menüs
+	// Function to toggle the mobile menu
 	const toggleMobileMenu = (): void => {
 		setIsMobileMenuOpen(!isMobileMenuOpen);
 	};
@@ -20,7 +19,7 @@ export const Navbar: React.FC = () => {
 				role="navigation"
 				aria-label="Main navigation"
 			>
-				{/* Logo/Markenname */}
+				{/* Logo/Brand name */}
 				<div className="text-xs sm:text-lg md:text-xl">
 					<Link href="/" className="no-underline">
 						<span className="sr-only">Better Bahn - Startseite</span>
@@ -30,7 +29,7 @@ export const Navbar: React.FC = () => {
 					</Link>
 				</div>
 
-				{/* Mobile Menü Button */}
+				{/* Mobile Menu Button */}
 				<button
 					onClick={toggleMobileMenu}
 					className="md:hidden p-2 rounded-md text-primary hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
@@ -50,7 +49,7 @@ export const Navbar: React.FC = () => {
 						aria-hidden="true"
 					>
 						{isMobileMenuOpen ? (
-							/* X Icon für Schließen */
+							/* X Icon for closing */
 							<>
 								<path
 									strokeLinecap="round"
@@ -60,7 +59,7 @@ export const Navbar: React.FC = () => {
 								/>
 							</>
 						) : (
-							/* Hamburger Icon */
+							/* Hamburger icon */
 							<>
 								<path
 									strokeLinecap="round"
@@ -73,7 +72,7 @@ export const Navbar: React.FC = () => {
 					</svg>
 				</button>
 
-				{/* Mobile Navigation Menu */}
+				{/* Mobile navigation menu */}
 				{/* Overlay */}
 				{isMobileMenuOpen && (
 					<div
@@ -83,7 +82,7 @@ export const Navbar: React.FC = () => {
 					/>
 				)}
 
-				{/* Slide-in Menu */}
+				{/* Slide-in menu */}
 				<div
 					id="mobile-menu"
 					className={`fixed top-0 right-0 h-full w-80 bg-white shadow-lg md:hidden transition-transform duration-300 ease-in-out z-50 ${
@@ -91,7 +90,7 @@ export const Navbar: React.FC = () => {
 					}`}
 				>
 					<div className="p-6 space-y-4">
-						{/* Close button in mobile menu */}
+						{/* Close button in mobile menu (similar to SplitOptions) */}
 						<div className="flex justify-end mb-6">
 							<button
 								onClick={toggleMobileMenu}
